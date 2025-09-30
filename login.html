@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup & Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #4a90e2;
+    }
+    .strength-bar {
+      height: 8px;
+      border-radius: 4px;
+      margin-top: 5px;
+      background: #ddd;
+    }
+    .strength-bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+    .weak { background: red; }
+    .medium { background: orange; }
+    .strong { background: green; }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background: #4a90e2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="signupForm">
+    <h2>Signup</h2>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" required>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" required>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" required>
+      <div class="strength-bar"><span></span></div>
+    </div>
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+      <div class="error" id="matchError"></div>
+    </div>
+    <button class="btn" id="signupBtn" disabled>Sign Up</button>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    const strengthBar = document.querySelector('.strength-bar span');
+    const matchError = document.getElementById('matchError');
+    const signupBtn = document.getElementById('signupBtn');
+
+    function checkStrength(password) {
+      let strength = 0;
+      if (/[A-Z]/.test(password)) strength++; // uppercase
+      if (/[a-z]/.test(password)) strength++; // lowercase
+      if (/[0-9]/.test(password)) strength++; // number
+      if (/[^A-Za-z0-9]/.test(password)) strength++; // special char
+      if (password.length >= 8) strength++; // length
+      return strength;
+    }
+
+    passwordInput.addEventListener('keyup', () => {
+      const password = passwordInput.value;
+      const strength = checkStrength(password);
+
+      strengthBar.style.width = (strength * 20) + '%';
+      strengthBar.className = ''; // reset classes
+      if (strength <= 2) {
+        strengthBar.classList.add('weak');
+      } else if (strength <= 4) {
+        strengthBar.classList.add('medium');
+      } else {
+        strengthBar.classList.add('strong');
+      }
+
+      validateForm();
+    });
+
+    confirmInput.addEventListener('keyup', validateForm);
+
+    function validateForm() {
+      const password = passwordInput.value;
+      const confirm = confirmInput.value;
+      const strength = checkStrength(password);
+
+      if (password && confirm && password !== confirm) {
+        matchError.textContent = "Passwords do not match!";
+      } else {
+        matchError.textContent = "";
+      }
+
+      signupBtn.disabled = !(strength === 0 && password === confirm);
+    }
+  </script>
+</body>
+</html>

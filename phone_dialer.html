@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Phone Dialer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #1c1c1c, #333);
+      color: #fff;
+    }
+
+    .dialer {
+      width: 300px;
+      background: #222;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .display {
+      width: 100%;
+      height: 50px;
+      background: #000;
+      color: #0f0;
+      font-size: 24px;
+      text-align: right;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .key {
+      background: #444;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      color: #fff;
+      width: 70px;
+      height: 70px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .key:active {
+      background: #666;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .call, .clear {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .call {
+      background: #28a745;
+      color: white;
+    }
+
+    .clear {
+      background: #dc3545;
+      color: white;
+    }
+
+    .call:active, .clear:active {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="dialer">
+    <div class="display" id="display">+91</div>
+    <div class="keys">
+      <button class="key">1</button>
+      <button class="key">2</button>
+      <button class="key">3</button>
+      <button class="key">4</button>
+      <button class="key">5</button>
+      <button class="key">6</button>
+      <button class="key">7</button>
+      <button class="key">8</button>
+      <button class="key">9</button>
+      <button class="key">*</button>
+      <button class="key">0</button>
+      <button class="key">#</button>
+    </div>
+    <div class="actions">
+      <button class="clear" onclick="clearDisplay()">Clear</button>
+      <button class="call" onclick="makeCall()">Call</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const keys = document.querySelectorAll(".key");
+
+    const prefix = "+91";
+
+    function formatNumber(rawNumber) {
+      // Remove spaces
+      let digits = rawNumber.replace(/\s+/g, "");
+      // Insert space after every 5 digits beyond prefix
+      let afterPrefix = digits.slice(prefix.length);
+      if (afterPrefix.length > 5) {
+        return prefix + afterPrefix.slice(0, 5) + " " + afterPrefix.slice(5);
+      }
+      return digits;
+    }
+
+    keys.forEach(key => {
+      key.addEventListener("click", () => {
+        
+        if (!display.textContent.startsWith(prefix)) {
+          display.textContent = prefix;
+        }
+      
+        let current = display.textContent.replace(/\s+/g, ""); // remove spaces before adding
+        current += key.textContent;
+        display.textContent = formatNumber(current);
+      });
+    });
+
+    function clearDisplay() {
+      display.textContent = prefix;
+    }
+
+    function makeCall() {
+      const number = display.textContent;
+      if (number.length > prefix.length) {
+        alert("Calling " + number + "...");
+      } else {
+        alert("Please enter a number after +91!");
+      }
+    }
+  </script>
+</body>
+</html>
